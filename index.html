@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SORA</title>
+  <link rel="stylesheet" href="style.css">
+   <link rel="shortcut icon" href="Drum.png" type="image/x-icon">
+</head>
+<body>
+  <div class="wrap" role="application">
+    <header>
+      <h1> DRUM </h1>
+      <div style="color:var(--muted); font-size:13px">Click pads or press keys (A S D F G H J K)</div>
+    </header>
+<main>
+  <div class="drum-stage">
+    <button class="pad kick" data-key="A" aria-label="Kick Drum">A</button>
+    <button class="pad snare" data-key="S" aria-label="Snare Drum">S</button>
+    <button class="pad hihat" data-key="D" aria-label="Hi-Hat">D</button>
+    <button class="pad tom1" data-key="F" aria-label="Tom 1">F</button>
+    <button class="pad tom2" data-key="G" aria-label="Tom 2">G</button>
+    <button class="pad crash" data-key="H" aria-label="Crash Cymbal">H</button>
+    <button class="pad ride" data-key="J" aria-label="Ride Cymbal">J</button>
+    <button class="pad dj" data-key="k" aria-label="Dj Wale">K</button>
+  </div>
+
+  <div class="controls">
+    <button class="btn" id="metronomeToggle">Start Metronome</button>
+    <label>BPM</label>
+    <input id="bpm" type="range" min="50" max="200" value="110">
+    <span id="bpmValue">90</span>
+  </div>
+</main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

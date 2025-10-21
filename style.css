@@ -1,0 +1,146 @@
+/* === GLOBAL STYLES === */
+:root {
+  --bg: #0d0d0d;
+  --fg: #ffffff;
+  --accent: #ffcc00;
+  --muted: #888;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* === HEADER === */
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+header h1 {
+  font-size: 2.2rem;
+  letter-spacing: 1px;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+/* === DRUM KIT BACKGROUND === */
+.drum-stage {
+  position: relative;
+  width: 900px;
+  height: 600px;
+  margin: 0 auto;
+  background: url('Drum.png') center/cover no-repeat;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  touch-action: manipulation;
+}
+
+/* === PAD OVERLAY BUTTONS === */
+.pad {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(159, 88, 7, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.1s ease;
+}
+.pad:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.pad:active, .pad.playing {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 20px rgba(124, 5, 5, 0.4);
+}
+
+/* === BUTTON POSITIONS (tweak to match image) === */
+.kick  { left: 410px; top: 420px; width: 120px; height: 120px; }
+.snare { left: 150px; top: 70px; width: 100px; height: 100px; }
+.hihat { left: 290px; top: 260px; width: 100px; height: 100px; }
+.tom2  { left: 310px; top: 90px; width: 90px; height: 90px; }
+.tom1 { left: 560px; top: 300px; width: 90px; height: 90px; }
+.crash { left: 650px; top: 80px; width: 120px; height: 120px; }
+.ride  { left: 480px; top: 100px; width: 90px; height: 90px; }
+.dj    { left: 230px; top: 480px; width: 100px; height: 100px;}
+/* === CONTROLS === */
+.controls {
+  margin-top: 25px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.controls label {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+#bpmValue {
+  font-weight: bold;
+  min-width: 36px;
+  text-align: center;
+  color: var(--accent);
+}
+
+/* === SLIDERS === */
+input[type=range] {
+  width: 140px;
+  cursor: pointer;
+  accent-color: var(--accent);
+}
+
+/* === BUTTON STYLES === */
+.btn {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  padding: 8px 16px;
+  font-weight: 600;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn:hover {
+  filter: brightness(1.2);
+}
+.btn:active {
+  transform: scale(0.96);
+}
+
+/* === FOOTER === */
+footer {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+
+/* === RESPONSIVE ADJUSTMENTS === */
+@media (max-width: 768px) {
+  .drum-stage {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    background-size: contain;
+  }
+  .pad {
+    transform: scale(0.8);
+  }
+  header h1 {
+    font-size: 1.5rem;
+  }
+}
